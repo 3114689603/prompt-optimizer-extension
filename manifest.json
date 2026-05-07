@@ -1,0 +1,218 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt优化助手",
+  "version": "1.0.0",
+  "description": "基于Prompt Engineering Expert技能，在AI聊天页面实时分析和优化你的提示词",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://chat.deepseek.com/*",
+    "https://gemini.google.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://www.doubao.com/*",
+    "https://doubao.com/*",
+    "https://jimeng.jianying.com/*",
+    "https://dreamina.jianying.com/*",
+    "https://yiyan.baidu.com/*",
+    "https://tongyi.aliyun.com/*",
+    "https://xinghuo.xfyun.cn/*",
+    "https://chatglm.cn/*",
+    "https://yuanbao.tencent.com/*",
+    "https://www.hailuoai.video/*",
+    "https://hailuoai.com/*",
+    "https://api.openai.com/*",
+    "https://api.kimi.com/*",
+    "https://api.moonshot.cn/*",
+    "https://api.moonshot.ai/*",
+    "https://api.minimax.io/*",
+    "https://api.minimaxi.com/*",
+    "https://api.deepseek.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/chatgpt.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/claude.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/deepseek.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/gemini.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://kimi.moonshot.cn/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/kimi.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.doubao.com/*", "https://doubao.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/doubao.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://jimeng.jianying.com/*", "https://dreamina.jianying.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/jimeng.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://yiyan.baidu.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/yiyan.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://tongyi.aliyun.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/tongyi.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://xinghuo.xfyun.cn/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/xinghuo.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chatglm.cn/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/chatglm.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://yuanbao.tencent.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/yuanbao.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.hailuoai.video/*", "https://hailuoai.com/*"],
+      "js": [
+        "content/shared/analyzer.js",
+        "content/shared/optimizer.js",
+        "content/shared/ui.js",
+        "content/shared/adapter-utils.js",
+        "content/hailuo.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+O",
+        "mac": "Command+Shift+O"
+      }
+    }
+  }
+}

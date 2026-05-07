@@ -1,0 +1,412 @@
+/* Prompt Optimizer Extension — 米白色内联主题 */
+
+#po-ext-root {
+  --po-bg: #ffffff;
+  --po-bg-warm: #faf8f5;
+  --po-surface: #f5f2ed;
+  --po-border: #e8e2d9;
+  --po-border-light: #f0ece6;
+  --po-text: #2d2a26;
+  --po-text-secondary: #5c5751;
+  --po-text-muted: #9a9189;
+  --po-accent: #6b5ce7;
+  --po-accent-soft: #ece9fe;
+  --po-accent-hover: #5a4dd4;
+  --po-success: #2d9f5f;
+  --po-success-soft: #e8f5ee;
+  --po-warning: #d4922a;
+  --po-warning-soft: #fdf5e6;
+  --po-danger: #c44b4b;
+  --po-danger-soft: #fceeee;
+  --po-radius: 16px;
+  --po-radius-sm: 10px;
+  --po-shadow: 0 4px 24px rgba(45, 42, 38, 0.08), 0 1px 4px rgba(45, 42, 38, 0.04);
+  --po-shadow-hover: 0 8px 32px rgba(45, 42, 38, 0.12), 0 2px 8px rgba(45, 42, 38, 0.06);
+  --po-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  all: initial;
+  font-family: var(--po-font);
+  color: var(--po-text);
+  box-sizing: border-box;
+}
+
+#po-ext-root * {
+  box-sizing: border-box;
+}
+
+/* ===== 优化按钮 ===== */
+.po-opt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--po-border);
+  background: var(--po-bg);
+  color: var(--po-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(45, 42, 38, 0.04);
+}
+
+.po-opt-btn:hover {
+  border-color: var(--po-accent);
+  color: var(--po-accent);
+  box-shadow: 0 4px 12px rgba(107, 92, 231, 0.12);
+  transform: translateY(-1px);
+}
+
+.po-opt-btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.po-opt-btn .po-sparkle {
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.po-opt-btn:hover .po-sparkle {
+  transform: rotate(15deg) scale(1.15);
+}
+
+/* ===== 内联面板 ===== */
+.po-panel {
+  position: absolute;
+  z-index: 2147483647;
+  background: var(--po-bg);
+  border: 1px solid var(--po-border);
+  border-radius: var(--po-radius);
+  box-shadow: var(--po-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: po-slide-down 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 70vh;
+}
+
+@keyframes po-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 头部 */
+.po-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--po-bg-warm);
+  border-bottom: 1px solid var(--po-border-light);
+  flex-shrink: 0;
+}
+
+.po-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--po-text);
+}
+
+.po-panel-close {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--po-text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.po-panel-close:hover {
+  background: var(--po-border-light);
+  color: var(--po-text);
+  transform: rotate(90deg);
+}
+
+/* 内容区 */
+.po-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  background: var(--po-bg);
+}
+
+.po-panel-body::-webkit-scrollbar {
+  width: 5px;
+}
+.po-panel-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.po-panel-body::-webkit-scrollbar-thumb {
+  background: var(--po-border);
+  border-radius: 3px;
+}
+
+/* 优化结果文本框 */
+.po-optimized-box {
+  background: var(--po-surface);
+  border: 1px solid var(--po-border-light);
+  border-radius: var(--po-radius-sm);
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--po-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  transition: border-color 0.2s ease;
+}
+
+.po-optimized-box:hover {
+  border-color: var(--po-border);
+}
+
+/* 底部按钮 */
+.po-panel-footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--po-border-light);
+  flex-shrink: 0;
+  background: var(--po-bg);
+}
+
+.po-btn {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: var(--po-radius-sm);
+  border: 1px solid var(--po-border);
+  background: var(--po-bg);
+  color: var(--po-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+}
+
+.po-btn:hover {
+  background: var(--po-bg-warm);
+  border-color: var(--po-border);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(45, 42, 38, 0.06);
+}
+
+.po-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.po-btn-primary {
+  background: var(--po-accent);
+  border-color: var(--po-accent);
+  color: #fff;
+}
+
+.po-btn-primary:hover {
+  background: var(--po-accent-hover);
+  box-shadow: 0 4px 14px rgba(107, 92, 231, 0.25);
+}
+
+.po-btn-sm {
+  padding: 6px 12px;
+  font-size: 11px;
+  flex: none;
+}
+
+/* ===== 多版本卡片 ===== */
+.po-version-card {
+  background: var(--po-bg-warm);
+  border: 1px solid var(--po-border-light);
+  border-radius: var(--po-radius-sm);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: po-fade-in-up 0.35s ease both;
+}
+
+.po-version-card:nth-child(1) { animation-delay: 0.05s; }
+.po-version-card:nth-child(2) { animation-delay: 0.1s; }
+.po-version-card:nth-child(3) { animation-delay: 0.15s; }
+
+.po-version-card:hover {
+  border-color: var(--po-border);
+  box-shadow: var(--po-shadow);
+  transform: translateY(-1px);
+}
+
+.po-version-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  user-select: none;
+}
+
+.po-version-header:hover {
+  background: rgba(0,0,0,0.02);
+}
+
+.po-version-icon {
+  font-size: 15px;
+  transition: transform 0.3s ease;
+}
+
+.po-version-header:hover .po-version-icon {
+  transform: scale(1.15);
+}
+
+.po-version-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--po-text);
+}
+
+.po-version-toggle {
+  font-size: 10px;
+  color: var(--po-text-muted);
+  transition: transform 0.25s ease;
+}
+
+.po-version-body {
+  padding: 0 14px 14px;
+}
+
+.po-version-body .po-optimized-box {
+  max-height: 160px;
+  font-size: 11px;
+  background: var(--po-bg);
+}
+
+.po-version-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ===== 加载进度条 ===== */
+.po-inline-loading {
+  position: absolute;
+  z-index: 2147483647;
+  background: var(--po-bg);
+  border: 1px solid var(--po-border);
+  border-radius: var(--po-radius-sm);
+  box-shadow: var(--po-shadow);
+  overflow: hidden;
+  animation: po-slide-down 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.po-progress-track {
+  height: 3px;
+  background: var(--po-border-light);
+  overflow: hidden;
+  position: relative;
+}
+
+.po-progress-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--po-accent), transparent);
+  background-size: 200% 100%;
+  animation: po-progress-shimmer 1.4s ease-in-out infinite;
+  position: absolute;
+  left: -40%;
+}
+
+@keyframes po-progress-shimmer {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+.po-loading-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  gap: 16px;
+}
+
+.po-loading-dots {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--po-text-secondary);
+}
+
+.po-loading-dots::after {
+  content: '';
+  animation: po-dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes po-dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+  100% { content: ''; }
+}
+
+.po-loading-hint {
+  font-size: 11px;
+  color: var(--po-text-muted);
+}
+
+/* ===== 错误提示 ===== */
+.po-error-msg {
+  font-size: 12px;
+  color: var(--po-danger);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.po-error-hint {
+  font-size: 11px;
+  color: var(--po-text-muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* 动画 */
+@keyframes po-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式 */
+@media (max-width: 560px) {
+  .po-panel, .po-inline-loading {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
+}

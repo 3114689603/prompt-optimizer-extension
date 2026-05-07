@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompt优化助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header>
+      <div class="logo">✨ Prompt优化助手</div>
+      <div class="version">v2.0</div>
+    </header>
+
+    <div class="section">
+      <div class="section-title">总开关</div>
+      <label class="toggle">
+        <input type="checkbox" id="master-toggle" checked>
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">启用优化按钮</span>
+      </label>
+    </div>
+
+    <div class="section">
+      <div class="section-title">接口配置</div>
+      <p class="section-desc">默认按 OpenAI-compatible 协议请求 /chat/completions。支持任意兼容接口。</p>
+
+      <div class="form-group">
+        <label>API Key</label>
+        <input type="password" id="api-key" placeholder="sk-...">
+      </div>
+
+      <div class="form-group">
+        <label>Base URL</label>
+        <input type="text" id="base-url" placeholder="https://api.openai.com/v1">
+        <div class="url-hint">
+          常用地址：OpenAI <code>api.openai.com/v1</code> · Kimi Code <code>api.kimi.com/coding/v1</code> · Moonshot <code>api.moonshot.cn/v1</code> · MiniMax <code>api.minimax.io/v1</code>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Model</label>
+        <input type="text" id="model" placeholder="gpt-4o-mini">
+        <div class="url-hint">
+          常用模型：Kimi Code 固定填 <code>kimi-for-coding</code> · Moonshot 填 <code>moonshot-v1-8k</code>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Temperature</label>
+        <input type="number" id="temperature" min="0" max="2" step="0.1" value="0.7">
+      </div>
+
+      <div class="btn-group">
+        <button class="save-btn" id="save-settings">💾 保存设置</button>
+        <button class="test-btn" id="test-api">🧪 测试连接</button>
+      </div>
+      <div class="save-status" id="save-status"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">支持站点（13个）</div>
+      <div class="site-grid">
+        <span class="site-tag">ChatGPT</span>
+        <span class="site-tag">Claude</span>
+        <span class="site-tag">DeepSeek</span>
+        <span class="site-tag">Gemini</span>
+        <span class="site-tag">Kimi</span>
+        <span class="site-tag">豆包</span>
+        <span class="site-tag">即梦</span>
+        <span class="site-tag">文心一言</span>
+        <span class="site-tag">通义千问</span>
+        <span class="site-tag">讯飞星火</span>
+        <span class="site-tag">智谱清言</span>
+        <span class="site-tag">腾讯元宝</span>
+        <span class="site-tag">海螺AI</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">使用方式</div>
+      <ol class="usage-list">
+        <li>在上方配置好 API 信息并保存</li>
+        <li>打开任意支持的 AI 网站</li>
+        <li>输入你的提示词，点击输入框旁的 <strong>✨ 优化</strong></li>
+        <li>等待 LLM 生成 2 个不同版本的优化提示词</li>
+        <li>点击任意版本下方的 <strong>应用</strong> 即可替换原文</li>
+      </ol>
+      <div class="notice">
+        💡 如果没填 API Key，会使用内置的本地规则进行基础优化。
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
